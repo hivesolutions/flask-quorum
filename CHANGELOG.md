@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 * Python 3.13, 3.14 and 3.15 in the continuous integration pipeline
+* Titles in the steps of the CI workflows
 
 ### Fixed
 
