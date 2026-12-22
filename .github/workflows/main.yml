@@ -19,6 +19,9 @@ jobs:
           "3.10",
           "3.11",
           "3.12",
+          "3.13",
+          "3.14",
+          "3.15",
           latest
         ]
         adapter: ["tiny", "mongo"]
@@ -59,12 +62,12 @@ jobs:
       - run: |
           pip install black
           black . --check
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pytest
           ADAPTER=${{ matrix.adapter }} HTTPBIN=httpbin.bemisc.com pytest
       - run: ADAPTER=${{ matrix.adapter }} HTTPBIN=httpbin.bemisc.com python setup.py test
-        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "latest"]'), matrix.python-version) }}
+        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
   build-windows:
     name: Build Windows
     timeout-minutes: 10
@@ -78,7 +81,10 @@ jobs:
           "3.9",
           "3.10",
           "3.11",
-          "3.12"
+          "3.12",
+          "3.13",
+          "3.14",
+          "3.15"
         ]
     runs-on: windows-latest
     steps:
@@ -93,7 +99,7 @@ jobs:
       - run: |
           pip install black
           black . --check
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pytest
           pytest
@@ -109,7 +115,10 @@ jobs:
           "3.9",
           "3.10",
           "3.11",
-          "3.12"
+          "3.12",
+          "3.13",
+          "3.14",
+          "3.15"
         ]
     runs-on: macos-latest
     steps:
@@ -124,7 +133,7 @@ jobs:
       - run: |
           pip install black
           black . --check
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pytest
           ADAPTER=tiny HTTPBIN=httpbin.bemisc.com pytest
